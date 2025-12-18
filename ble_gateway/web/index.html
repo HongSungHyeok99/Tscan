@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tscan 모니터링</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon" /> -->
+    <!-- <link rel="stylesheet" href="/css/reset.css" /> -->
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <script src="/js/main.js" defer></script>
+    <script
+      src="https://kit.fontawesome.com/be6dafa288.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+      <nav class="nav container">
+        <div class="nav__brand">
+          <i class="fa-solid fa-desktop"></i> Tscan 모니터링
+        </div>
+        <ul class="nav__list">
+          <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
+          <li class="nav__item">
+            <a href="#device" class="nav__link">Device & State</a>
+          </li>
+          <li class="nav__item">
+            <a href="#setting" class="nav__link">Setting</a>
+          </li>
+          <li class="nav__item">
+            <a href="#graph" class="nav__link">Graph</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- ================= HOME ================= -->
+      <section class="card section" id="home">
+        <h2 class="title">
+          [<i class="fa-solid fa-temperature-three-quarters"></i> 현재 온도]
+        </h2>
+
+        <p id="latestTemp" class="temp-value">-- °C</p>
+        <div class="manual">
+          <h2 class="state-title">[메뉴얼]</h2>
+          Tscan은 [<i class="fa-solid fa-gear"></i> 설정]에서 '기준 온도' 와
+          '측정 주기'를 설정하면<br />
+          real time으로 센서에서 취득하는 온도 데이터를
+          <span class="state-tag state-danger">위험</span>,
+          <span class="state-tag state-caution">주의</span>,
+          <span class="state-tag state-interest">관심</span>,
+          <span class="state-tag state-good">양호</span>라는 판정 값으로
+          전달합니다.<br /><br />
+          ◆ <span class="state-tag state-danger">위험</span>기준보다 10 °C
+          이상으로 높게 측정되는 경우<br />
+          ◆ <span class="state-tag state-caution">주의</span>기준보다 10 °C
+          미만으로 높게 측정되는 경우<br />
+          ◆ <span class="state-tag state-interest">관심</span>기준보다 5 °C
+          이하로 높게 측정되는 경우<br />
+          ◆ <span class="state-tag state-good">양호</span>기준보다 낮게 측정되는
+          경우<br /><br />
+          와 같이 측정되는 로직입니다.
+        </div>
+      </section>
+
+      <!-- ================= DEVICE & STATE ================= -->
+      <section class="card section" id="device">
+        <div style="display: flex; gap: 1.5rem">
+          <div style="flex: 1">
+            <p class="title">
+              [<i class="fa-solid fa-microchip"></i> 장치 선택]
+            </p>
+            <p id="latestMac">MAC: --</p>
+          </div>
+
+          <div style="flex: 1">
+            <p class="state-title">[판정 결과]</p>
+            <div class="state-box" id="stateBox">
+              <span id="stateLabel">NO DATA</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SETTING ================= -->
+      <section class="card section" id="setting">
+        <h2 class="title">[<i class="fa-solid fa-gear"></i> 설정]</h2>
+
+        <div style="display: flex; gap: 30.5rem">
+          <div class="setting-row">
+            <label
+              >기준 온도 :
+              <input type="number" id="thresholdInput" /> (°C)</label
+            >
+            <button id="saveThreshold">설정</button>
+          </div>
+
+          <div style="flex: 1">
+            <span>설정 온도 : <b id="currentThreshold"></b> °C</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 30rem">
+          <div class="setting-row">
+            <label
+              >측정 주기 :
+              <input type="number" id="intervalInput" min="1" /> (sec)</label
+            >
+            <button id="saveInterval">설정</button>
+          </div>
+
+          <div style="flex: 1">
+            <span>설정 시간 : <b id="currentInterval"></b> 초</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= GRAPH ================= -->
+      <section class="card section" id="graph">
+        <h2 class="state-title">
+          [<i class="fa-solid fa-chart-line"></i> 온도 변화 그래프]
+        </h2>
+        <canvas id="chart" height="220"></canvas>
+      </section>
+    </main>
+
+    <!-- FLOATING BUTTON -->
+    <button id="floating-button" class="floating-button">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer__title">홍성혁</p>
+      <div class="footer__social">
+        <a href="https:www.youtube.com" target="_blank" title="유튜브 링크"
+          ><i class="fa-brands fa-youtube footer__icon"></i
+        ></a>
+        <a
+          href="https://blog.naver.com/hong_kaon"
+          target="_blank"
+          title="블로그 링크"
+          ><i class="fa-solid fa-blog footer__icon"></i
+        ></a>
+        <a
+          href="https://github.com/HongSungHyeok99"
+          target="_blank"
+          title="깃허브 링크"
+          ><i class="fa-brands fa-github footer__icon"></i
+        ></a>
+      </div>
+      <p class="footer__copy">
+        서일대학교 IoT 전자공학과 202520013 &copy; IoT 심화실습 프로젝트 [Tscan]
+      </p>
+    </footer>
+  </body>
+</html>
